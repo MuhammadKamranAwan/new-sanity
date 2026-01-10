@@ -38,9 +38,9 @@ export default function Footer() {
                 </Link>
               </ul>
             ))}
-            <div className="flex items-center gap-2">
+            <div  key={item._id} className="flex items-center gap-2">
               {item.platform.map((itemm: any) => (
-                <div key={item._key}>
+                <div key={itemm._key}>
                   {itemm.platformName === "google" ? (
                     <div className="p-3 rounded-full bg-[#0B8185]">
                       <Link target={"_blank"} href={itemm.url}>
@@ -49,7 +49,7 @@ export default function Footer() {
                     </div>
                   ) : null}
                   {itemm.platformName === "instagram" ? (
-                    <div className="p-3 rounded-full bg-[#0B8185]">
+                    <div  className="p-3 rounded-full bg-[#0B8185]">
                       <Link target={"_blank"} href={itemm.url}>
                         <FaInstagram className="text-white "/>
                       </Link>

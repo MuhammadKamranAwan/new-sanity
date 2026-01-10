@@ -29,10 +29,7 @@ import { Outfit } from "next/font/google";
 const montserrat = Montserrat();
 const outfit = Outfit({ subsets: ["latin"], weight: ["400", "700"] });
 export default function Home() {
-  useEffect(() => {
-    // console.log(bannerdata);
-  }, []);
-  // console.log(impctdata);
+  
   console.log("wherwgoesdata in page.tsx", wherwgoesdata);
   return (
     <>
@@ -583,7 +580,9 @@ export default function Home() {
           {/* ways to give section starts here */}
           <div>
             {waysdata.map((ways: any) => (
-              <div key={ways._id} className="w-full h-auto bg-[url('/bcagrpoung.webp')] bg-cover bg-center flex justify-center items-center py-7 my-7 bg-no-repeat px-5">
+              <div style={{
+                backgroundImage: `url(${urlFor(ways.bacimage).url()})`,
+              }} key={ways._id} className="w-full h-auto bg-[url('/bcagrpoung.webp')] bg-cover bg-center flex justify-center items-center py-7 my-7 bg-no-repeat px-5">
                 <div
                   className="bg-[#03000082] text-white flex   rounded-tr-[83px]
 py-12  items-center justify-center flex-col"
@@ -631,7 +630,7 @@ py-12  items-center justify-center flex-col"
                         }}
                       >
                         <Image
-                          src={""}
+                          src={urlFor(ways.firstsvg).url()}
                           alt={"img"}
                           width={100}
                           height={101}
@@ -640,13 +639,10 @@ py-12  items-center justify-center flex-col"
                         <div>
                           <div className="flex flex-col gap-1">
                             <h1 className="text-white text-2xl font-semibold max-w-full ">
-                              one-Time Donations
+                             {ways.firstheading}
                             </h1>
                             <p className="text-[rgb(255, 255, 255)] max-w-full text-[17px] font-light leading-[26px] z-20   relative">
-                              Make an immediate impact by contributing a
-                              one-time donation of any amount. Every dollar goes
-                              toward funding urgent environmental and relief
-                              efforts.
+                              {ways.firstdescription}
                             </p>
                           </div>
                         </div>
@@ -672,7 +668,7 @@ py-12  items-center justify-center flex-col"
                         }}
                       >
                         <Image
-                          src={"/second.svg"}
+                          src={urlFor(ways.secondsvg).url()}
                           alt={"img"}
                           width={100}
                           height={101}
@@ -680,13 +676,10 @@ py-12  items-center justify-center flex-col"
                         ></Image>
                         <div className="flex flex-col ">
                           <h1 className="text-white text-2xl font-semibold z-20   relative">
-                            Monthly Giving
+                           {ways.secondheading}
                           </h1>
                           <p className="text-[rgb(255, 255, 255)] text-[17px] font-light leading-[26px] z-20   relative">
-                            Become a sustaining donor and support ongoing
-                            conservation projects year-round. Your recurring
-                            donation ensures lasting impact and continued
-                            progress.
+                           {ways.seconddescription}
                           </p>
                         </div>
                       </motion.div>
@@ -742,18 +735,15 @@ py-12  items-center justify-center flex-col"
                       >
                         <div className="flex flex-col gap-1 text-right">
                           <h1 className="text-white text-2xl text-right font-semibold max-w-full ">
-                            Sponsorship
+                            {ways.thirdheading}
                           </h1>
                           <p className="text-[rgb(255, 255, 255)] max-w-full text-[17px] font-light leading-[26px] z-20   relative">
-                            Align your business with a cause that matters.
-                            Partner with us to drive meaningful change while
-                            gaining visibility for your company’s commitment to
-                            sustainability.
+                           {ways.thirddescription}
                           </p>
                         </div>
 
                         <Image
-                          src={"/first.svg"}
+                          src={urlFor(ways.foursvg).url()}
                           alt={"img"}
                           width={100}
                           height={101}
@@ -766,16 +756,14 @@ py-12  items-center justify-center flex-col"
                       >
                         <div className="flex flex-col text-right">
                           <h1 className="text-white text-2xl font-semibold z-20   relative">
-                            Legacy Giving
+                          {ways.fourhheading}
                           </h1>
                           <p className="text-[rgb(255, 255, 255)] text-[17px] font-light leading-[26px] z-20   relative">
-                            Leave a lasting legacy by including The People for
-                            The Planet in your estate planning. Your gift will
-                            help protect the planet for future generations.
+                           {ways.fourdescription}
                           </p>
                         </div>
                         <Image
-                          src={"/second.svg"}
+                          src={urlFor(ways.foursvg).url()}
                           alt={"img"}
                           width={100}
                           height={101}
